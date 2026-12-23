@@ -6,7 +6,7 @@
   <title>Virtual Room with A-Frame</title>
   <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
   <style>
-    /* ÊäÓíŞ ÃÒÑÇÑ ÇáÊÍßã Úáì ÇáÔÇÔÉ */
+    /* ØªÙ†Ø³ÙŠÙ‚ Ø£Ø²Ø±Ø§Ø± Ø§Ù„ØªØ­ÙƒÙ… Ø¹Ù„Ù‰ Ø§Ù„Ø´Ø§Ø´Ø© */
     .controls {
       position: fixed;
       bottom: 20px;
@@ -46,45 +46,45 @@
 </head>
 <body>
 
-  <!-- ÃÒÑÇÑ ÇáÊÍßã ááÍÑßÉ -->
+  <!-- Ø£Ø²Ø±Ø§Ø± Ø§Ù„ØªØ­ÙƒÙ… Ù„Ù„Ø­Ø±ÙƒØ© -->
   <div class="controls">
     <div class="empty"></div>
-    <button id="btn-forward" title="ÃãÇã">?</button>
+    <button id="btn-forward" title="Ø£Ù…Ø§Ù…">â–²</button>
     <div class="empty"></div>
-    <button id="btn-left" title="íÓÇÑ">?</button>
-    <button id="btn-reset" title="ÅÚÇÏÉ ÖÈØ">?</button>
-    <button id="btn-right" title="íãíä">?</button>
+    <button id="btn-left" title="ÙŠØ³Ø§Ø±">â—€</button>
+    <button id="btn-reset" title="Ø¥Ø¹Ø§Ø¯Ø© Ø¶Ø¨Ø·">â†º</button>
+    <button id="btn-right" title="ÙŠÙ…ÙŠÙ†">â–¶</button>
     <div class="empty"></div>
-    <button id="btn-backward" title="Îáİ">?</button>
+    <button id="btn-backward" title="Ø®Ù„Ù">â–¼</button>
     <div class="empty"></div>
   </div>
 
   <a-scene background="color: #D9E8F0">
-    <!-- ÇáÃÑÖíÉ ÈÇááæä ÇáÈäí ÇáİÇÊÍ -->
+    <!-- Ø§Ù„Ø£Ø±Ø¶ÙŠØ© Ø¨Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø¨Ù†ÙŠ Ø§Ù„ÙØ§ØªØ­ -->
     <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#C4A484"></a-box>
 
-    <!-- ÇáÍÇÆØ ÇáÎáİí (ÇáãäÊÕİ) ÈÇááæä ÇáÑãÇÏí -->
+    <!-- Ø§Ù„Ø­Ø§Ø¦Ø· Ø§Ù„Ø®Ù„ÙÙŠ (Ø§Ù„Ù…Ù†ØªØµÙ) Ø¨Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø±Ù…Ø§Ø¯ÙŠ -->
     <a-box position="0 1.5 -4" width="5" height="3" depth="0.1" color="#9E9E9E"></a-box>
 
-    <!-- ÇáÍÇÆØ ÇáÃíÓÑ ÈÇááæä ÇáÑãÇÏí -->
+    <!-- Ø§Ù„Ø­Ø§Ø¦Ø· Ø§Ù„Ø£ÙŠØ³Ø± Ø¨Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø±Ù…Ø§Ø¯ÙŠ -->
     <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#BDBDBD"></a-box>
 
-    <!-- ÇáÍÇÆØ ÇáÃíãä ÈÇááæä ÇáÑãÇÏí -->
+    <!-- Ø§Ù„Ø­Ø§Ø¦Ø· Ø§Ù„Ø£ÙŠÙ…Ù† Ø¨Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø±Ù…Ø§Ø¯ÙŠ -->
     <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#BDBDBD"></a-box>
 
-    <!-- áæÍÉ İí ãäÊÕİ ÇáÍÇÆØ ÇáÎáİí -->
+    <!-- Ù„ÙˆØ­Ø© ÙÙŠ Ù…Ù†ØªØµÙ Ø§Ù„Ø­Ø§Ø¦Ø· Ø§Ù„Ø®Ù„ÙÙŠ -->
     <a-entity id="painting" position="0 1.6 -3.93">
-      <!-- ÅØÇÑ ÇááæÍÉ -->
+      <!-- Ø¥Ø·Ø§Ø± Ø§Ù„Ù„ÙˆØ­Ø© -->
       <a-box width="1.6" height="1.1" depth="0.04" color="#4E342E"></a-box>
-      <!-- ÎáİíÉ ÇááæÍÉ -->
+      <!-- Ø®Ù„ÙÙŠØ© Ø§Ù„Ù„ÙˆØ­Ø© -->
       <a-plane position="0 0 0.025" width="1.45" height="0.95" color="#F5F5F5"></a-plane>
-      <!-- ÑÓã ÊÌÑíÏí ÈÓíØ ÏÇÎá ÇááæÍÉ -->
+      <!-- Ø±Ø³Ù… ØªØ¬Ø±ÙŠØ¯ÙŠ Ø¨Ø³ÙŠØ· Ø¯Ø§Ø®Ù„ Ø§Ù„Ù„ÙˆØ­Ø© -->
       <a-plane position="0 -0.18 0.03" width="1.45" height="0.58" color="#2196F3"></a-plane>
       <a-circle position="0.35 0.22 0.035" radius="0.15" color="#FFC107"></a-circle>
       <a-triangle position="-0.25 -0.05 0.035" vertex-a="0 0.45 0" vertex-b="-0.45 -0.35 0" vertex-c="0.45 -0.35 0" color="#607D8B"></a-triangle>
     </a-entity>
 
-    <!-- ßÑÓí ÈÇááæä ÇáÃÒÑŞ -->
+    <!-- ÙƒØ±Ø³ÙŠ Ø¨Ø§Ù„Ù„ÙˆÙ† Ø§Ù„Ø£Ø²Ø±Ù‚ -->
     <a-entity id="chair" position="1 0 -2">
       <a-box position="0 0.5 0" width="1" height="0.1" depth="1" color="#2196F3"></a-box>
       <a-box position="0 1 -0.45" width="1" height="1" depth="0.1" color="#2196F3"></a-box>
@@ -94,7 +94,7 @@
       <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#1565C0"></a-box>
     </a-entity>
 
-    <!-- ÇáßÇãíÑÇ ãÚ ÇáÊÍßã ÈÇáãÇæÓ æÇáßíÈæÑÏ -->
+    <!-- Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§ Ù…Ø¹ Ø§Ù„ØªØ­ÙƒÙ… Ø¨Ø§Ù„Ù…Ø§ÙˆØ³ ÙˆØ§Ù„ÙƒÙŠØ¨ÙˆØ±Ø¯ -->
     <a-camera id="player-cam" position="0 1.6 0" look-controls wasd-controls="acceleration: 18"></a-camera>
   </a-scene>
 
@@ -104,7 +104,7 @@
 
     function moveCamera(dx, dz) {
       const pos = cam.getAttribute('position');
-      // ÍÏæÏ ÈÓíØÉ ÍÊì áÇ ÊÎÑÌ ÇáßÇãíÑÇ ãä ÇáÛÑİÉ ÈÓåæáÉ
+      // Ø­Ø¯ÙˆØ¯ Ø¨Ø³ÙŠØ·Ø© Ø­ØªÙ‰ Ù„Ø§ ØªØ®Ø±Ø¬ Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§ Ù…Ù† Ø§Ù„ØºØ±ÙØ© Ø¨Ø³Ù‡ÙˆÙ„Ø©
       const newX = Math.max(-2.1, Math.min(2.1, pos.x + dx));
       const newZ = Math.max(-3.6, Math.min(1.5, pos.z + dz));
       cam.setAttribute('position', { x: newX, y: pos.y, z: newZ });
