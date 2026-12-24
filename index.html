@@ -1,122 +1,105 @@
 <!doctype html>
-<html lang="ar">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual Room with A-Frame</title>
-  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-  <style>
-    /* تنسيق أزرار التحكم على الشاشة */
-    .controls {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 999;
-      display: grid;
-      grid-template-columns: repeat(3, 55px);
-      gap: 8px;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 12px;
-      border-radius: 14px;
-      backdrop-filter: blur(4px);
-    }
-    .controls button {
-      width: 55px;
-      height: 55px;
-      font-size: 20px;
-      font-weight: bold;
-      border: none;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #333;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-      user-select: none;
-    }
-    .controls button:active {
-      background: #2196F3;
-      color: #fff;
-      transform: scale(0.95);
-    }
-    .empty {
-      visibility: hidden;
-    }
-  </style>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<style>body{margin:0} #panel{position:fixed;z-index:9999;top:8px;left:8px;color:white;background:#172b39;padding:8px;border-radius:8px}button{padding:10px} #status{font:14px sans-serif}</style>
 </head>
 <body>
+<div id="panel"><span id="design"><button onclick="color('#C62828')">Red Chair</button><button onclick="color('#1565C0')">Blue Chair</button><button onclick="moveChair(-1.5)">Layout A</button><button onclick="moveChair(1.5)">Layout B</button><button onclick="wall('#E8DCC8')">Beige Wall</button><button onclick="wall('#9E9E9E')">Gray Wall</button><button onclick="resetRoom()">Reset</button></span><button id="enter">Enter VR</button><button id="exit" hidden>Exit VR</button><button id="reset" hidden>Recenter</button><span id="status"></span></div>
+  <a-scene vr-mode-ui="enabled: false" background="color: #D9E8F0">
+    <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#D8C2A8"></a-box>
+    <a-box id="backWall" position="0 1.5 -4" width="5" height="3" depth="0.1" color="#E7DFD2"></a-box>
+    <a-box class="sideWall" position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#BDBDBD"></a-box>
+    <a-box class="sideWall" position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#BDBDBD"></a-box>
 
-  <!-- أزرار التحكم للحركة -->
-  <div class="controls">
-    <div class="empty"></div>
-    <button id="btn-forward" title="أمام">▲</button>
-    <div class="empty"></div>
-    <button id="btn-left" title="يسار">◀</button>
-    <button id="btn-reset" title="إعادة ضبط">↺</button>
-    <button id="btn-right" title="يمين">▶</button>
-    <div class="empty"></div>
-    <button id="btn-backward" title="خلف">▼</button>
-    <div class="empty"></div>
-  </div>
-
-  <a-scene background="color: #D9E8F0">
-    <!-- الأرضية باللون البني الفاتح -->
-    <a-box position="0 -0.05 -2" width="5" height="0.1" depth="4" color="#C4A484"></a-box>
-
-    <!-- الحائط الخلفي (المنتصف) باللون الرمادي -->
-    <a-box position="0 1.5 -4" width="5" height="3" depth="0.1" color="#9E9E9E"></a-box>
-
-    <!-- الحائط الأيسر باللون الرمادي -->
-    <a-box position="-2.5 1.5 -2" width="0.1" height="3" depth="4" color="#BDBDBD"></a-box>
-
-    <!-- الحائط الأيمن باللون الرمادي -->
-    <a-box position="2.5 1.5 -2" width="0.1" height="3" depth="4" color="#BDBDBD"></a-box>
-
-    <!-- لوحة في منتصف الحائط الخلفي -->
+    <!-- ���� ���� �� ����� ������ ������ -->
     <a-entity id="painting" position="0 1.6 -3.93">
-      <!-- إطار اللوحة -->
       <a-box width="1.6" height="1.1" depth="0.04" color="#4E342E"></a-box>
-      <!-- خلفية اللوحة -->
       <a-plane position="0 0 0.025" width="1.45" height="0.95" color="#F5F5F5"></a-plane>
-      <!-- رسم تجريدي بسيط داخل اللوحة -->
       <a-plane position="0 -0.18 0.03" width="1.45" height="0.58" color="#2196F3"></a-plane>
       <a-circle position="0.35 0.22 0.035" radius="0.15" color="#FFC107"></a-circle>
       <a-triangle position="-0.25 -0.05 0.035" vertex-a="0 0.45 0" vertex-b="-0.45 -0.35 0" vertex-c="0.45 -0.35 0" color="#607D8B"></a-triangle>
     </a-entity>
 
-    <!-- كرسي باللون الأزرق -->
-    <a-entity id="chair" position="1 0 -2">
-      <a-box position="0 0.5 0" width="1" height="0.1" depth="1" color="#2196F3"></a-box>
-      <a-box position="0 1 -0.45" width="1" height="1" depth="0.1" color="#2196F3"></a-box>
-      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#1565C0"></a-box>
-      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#1565C0"></a-box>
-      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#1565C0"></a-box>
-      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#1565C0"></a-box>
+    <a-entity id="chair" position="0 0 -2">
+      <a-box class="chairColor" position="0 0.5 0" width="1" height="0.1" depth="1" color="#D94B45"></a-box>
+      <a-box class="chairColor" position="0 1 -0.45" width="1" height="1" depth="0.1" color="#D94B45"></a-box>
+      <a-box position="-0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+      <a-box position="0.4 0.25 -0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+      <a-box position="-0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
+      <a-box position="0.4 0.25 0.4" width="0.1" height="0.5" depth="0.1" color="#C93F39"></a-box>
     </a-entity>
 
-    <!-- الكاميرا مع التحكم بالماوس والكيبورد -->
-    <a-camera id="player-cam" position="0 1.6 0" look-controls wasd-controls="acceleration: 18"></a-camera>
+    <!-- ������� ������ ��������� ����� ������ -->
+    <a-entity id="table" position="0.85 0 -2">
+      <a-box position="0 0.58 0" width="0.7" height="0.08" depth="0.7" color="#EF6C00"></a-box>
+      <a-box position="-0.28 0.29 -0.28" width="0.07" height="0.58" depth="0.07" color="#D84315"></a-box>
+      <a-box position="0.28 0.29 -0.28" width="0.07" height="0.58" depth="0.07" color="#D84315"></a-box>
+      <a-box position="-0.28 0.29 0.28" width="0.07" height="0.58" depth="0.07" color="#D84315"></a-box>
+      <a-box position="0.28 0.29 0.28" width="0.07" height="0.58" depth="0.07" color="#D84315"></a-box>
+    </a-entity>
+
+    <a-camera id="view" position="0 1.6 0" look-controls="magicWindowTrackingEnabled: false" wasd-controls="acceleration: 18"></a-camera>
   </a-scene>
-
-  <script>
-    const cam = document.getElementById('player-cam');
-    const step = 0.25;
-
-    function moveCamera(dx, dz) {
-      const pos = cam.getAttribute('position');
-      // حدود بسيطة حتى لا تخرج الكاميرا من الغرفة بسهولة
-      const newX = Math.max(-2.1, Math.min(2.1, pos.x + dx));
-      const newZ = Math.max(-3.6, Math.min(1.5, pos.z + dz));
-      cam.setAttribute('position', { x: newX, y: pos.y, z: newZ });
-    }
-
-    document.getElementById('btn-forward').addEventListener('click', () => moveCamera(0, -step));
-    document.getElementById('btn-backward').addEventListener('click', () => moveCamera(0, step));
-    document.getElementById('btn-left').addEventListener('click', () => moveCamera(-step, 0));
-    document.getElementById('btn-right').addEventListener('click', () => moveCamera(step, 0));
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      cam.setAttribute('position', { x: 0, y: 1.6, z: 0 });
-    });
-  </script>
+<script>
+function color(c){document.querySelectorAll(".chairColor").forEach(e=>e.setAttribute("color",c));}
+function moveChair(x){
+  document.querySelector("#chair").setAttribute("position",{x,y:0,z:-2});
+  const tableOffset = x <= 0 ? 0.85 : -0.85;
+  document.querySelector("#table").setAttribute("position",{x:x+tableOffset,y:0,z:-2});
+}
+function wall(c){
+  document.querySelector("#backWall").setAttribute("color",c);
+  document.querySelectorAll(".sideWall").forEach(e=>e.setAttribute("color",c));
+}
+function resetRoom(){
+  color("#C62828");
+  moveChair(0);
+  document.querySelector("#backWall").setAttribute("color","#E7DFD2");
+  document.querySelectorAll(".sideWall").forEach(e=>e.setAttribute("color","#BDBDBD"));
+}
+const scene=document.querySelector('a-scene'), view=document.querySelector('#view');
+const enter=document.querySelector('#enter'), exit=document.querySelector('#exit'), reset=document.querySelector('#reset'), status=document.querySelector('#status');
+scene.addEventListener('loaded',()=>{
+ const T=AFRAME.THREE, renderer=scene.renderer, stereo=new T.StereoCamera();
+ stereo.eyeSep=0.064; stereo.aspect=0.5;
+ const original=renderer.render.bind(renderer), size=new T.Vector2();
+ let active=false, saved, raw=null, reference=null;
+ const euler=new T.Euler(), q=new T.Quaternion(), z=new T.Vector3(0,0,1), fix=new T.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5));
+ const rad=T.MathUtils.degToRad;
+ function orientation(e){
+  if(e.alpha==null||e.beta==null||e.gamma==null)return;
+  const angle=screen.orientation?.angle ?? window.orientation ?? 0;
+  euler.set(rad(e.beta),rad(e.alpha),-rad(e.gamma),'YXZ');
+  raw=new T.Quaternion().setFromEuler(euler).multiply(fix).multiply(q.setFromAxisAngle(z,-rad(angle)));
+  if(!reference){reference=raw.clone();status.textContent='Tracking active';}
+  view.object3D.quaternion.copy(saved.rotation).multiply(reference.clone().invert().multiply(raw));
+ }
+ // Render the same scene from two separated eye cameras.
+ renderer.render=function(world,camera){
+  if(!active || camera!==scene.camera)return original(world,camera);
+  camera.updateMatrixWorld(true); stereo.update(camera);
+  renderer.getSize(size); const w=Math.floor(size.x/2), h=size.y;
+  renderer.setScissorTest(true);
+  renderer.setViewport(0,0,w,h);renderer.setScissor(0,0,w,h);original(world,stereo.cameraL);
+  renderer.setViewport(w,0,size.x-w,h);renderer.setScissor(w,0,size.x-w,h);original(world,stereo.cameraR);
+  renderer.setScissorTest(false);renderer.setViewport(0,0,size.x,h);
+ };
+ enter.onclick=async()=>{
+  if(!window.isSecureContext){status.textContent='Use HTTPS for sensors';return;}
+  if(!window.DeviceOrientationEvent){status.textContent='Orientation unavailable';return;}
+  try{if(typeof DeviceOrientationEvent.requestPermission==='function' && await DeviceOrientationEvent.requestPermission()!=='granted'){status.textContent='Permission denied';return;}}catch(e){status.textContent='Sensor permission failed';return;}
+  saved={rotation:view.object3D.quaternion.clone()}; reference=null;raw=null;
+  view.setAttribute('look-controls','enabled',false);view.setAttribute('wasd-controls','enabled',false);
+  active=true;document.querySelector("#design").hidden=true;enter.hidden=true;exit.hidden=false;reset.hidden=false;status.textContent='Waiting for sensor data; hold phone horizontally';
+  window.addEventListener('deviceorientation',orientation);
+ };
+ reset.onclick=()=>{if(raw)reference=raw.clone();};
+ exit.onclick=()=>{active=false;window.removeEventListener('deviceorientation',orientation);view.object3D.quaternion.copy(saved.rotation);view.setAttribute('look-controls','enabled',true);view.setAttribute('wasd-controls','enabled',true);document.querySelector("#design").hidden=false;enter.hidden=false;exit.hidden=true;reset.hidden=true;status.textContent='Normal view';};
+});
+</script>
 </body>
 </html>
